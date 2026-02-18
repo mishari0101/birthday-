@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALAYNA ✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@300;400&family=Allura&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at top, #FFF8DC, #FFF2B2);
+    overflow:hidden;
+    font-family:'Montserrat', sans-serif;
+}
+
+/* Soft luxury glow */
+body::before{
+    content:"";
+    position:absolute;
+    width:700px;
+    height:700px;
+    background:rgba(255,223,150,0.35);
+    filter:blur(140px);
+    border-radius:50%;
+    animation: glowMove 10s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove{
+    from{transform:translate(-15%, -15%);}
+    to{transform:translate(15%, 15%);}
+}
+
+.container{
+    text-align:center;
+    max-width:700px;
+    width:90%;
+    padding:40px;
+}
+
+/* ALAYNA Name */
+.name{
+    font-family:'Playfair Display', serif;
+    font-size:64px;
+    letter-spacing:14px;
+    font-weight:700;
+    opacity:0;
+    transform:translateY(50px);
+
+    background: linear-gradient(
+        120deg,
+        #5c3b1e 0%,
+        #c6a75e 25%,
+        #fff3b0 50%,
+        #c6a75e 75%,
+        #5c3b1e 100%
+    );
+    background-size:200% auto;
+    color:transparent;
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    animation: reveal 2.5s ease forwards, shimmer 4s linear infinite;
+    animation-delay:1s,3s;
+}
+
+@keyframes reveal{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes shimmer{
+    0%{ background-position:-200% center; }
+    100%{ background-position:200% center; }
+}
+
+/* Divider */
+.line{
+    width:0;
+    height:2px;
+    margin:25px auto;
+    background:#4E342E;
+    animation: lineExpand 2s ease forwards;
+    animation-delay:2.5s;
+}
+
+@keyframes lineExpand{
+    to{ width:180px; }
+}
+
+.message{
+    margin-top:20px;
+    font-size:18px;
+    color:#4E342E;
+    line-height:1.9;
+    opacity:0;
+    animation: fadeIn 2s ease forwards;
+    animation-delay:3.5s;
+}
+
+@keyframes fadeIn{
+    to{opacity:1;}
+}
+
+/* Signature Reveal */
+.signature{
+    margin-top:35px;
+    font-family:'Allura', cursive;
+    font-size:36px;
+    color:#4E342E;
+    opacity:0;
+    transform:translateY(20px);
+    animation: signatureReveal 2s ease forwards;
+    animation-delay:5.5s;
+}
+
+@keyframes signatureReveal{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Subtle floating particles */
+.particle{
+    position:absolute;
+    font-size:16px;
+    opacity:0.5;
+    animation: float 12s linear infinite;
+}
+
+@keyframes float{
+    from{ transform:translateY(110vh); }
+    to{ transform:translateY(-10vh); }
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .name{ font-size:40px; letter-spacing:8px; }
+    .message{ font-size:16px; }
+    .signature{ font-size:28px; }
+}
+
+@media(max-width:480px){
+    .name{ font-size:32px; letter-spacing:6px; }
+    .message{ font-size:14px; }
+    .signature{ font-size:24px; }
+}
+</style>
+</head>
+<body>
+    <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<script>
+document.body.addEventListener("click", function(){
+    document.getElementById("bgMusic").play();
+}, { once: true });
+</script>
+
+
+<div class="container">
+    <div class="name">ALAYNA</div>
+    <div class="line"></div>
+    <div class="message">
+        Happy Birthday mi ✨ <br><br>
+        May your life shine as beautifully as your smile.  
+        May every dream you carry turn into something magical. 💛
+    </div>
+    <div class="signature">— mishh</div>
+</div>
+
+<script>
+for(let i=0;i<12;i++){
+    let p=document.createElement("div");
+    p.className="particle";
+    p.innerHTML="✨";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=(Math.random()*6+6)+"s";
+    p.style.fontSize=(Math.random()*8+12)+"px";
+    document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
